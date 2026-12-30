@@ -1,0 +1,35 @@
+Stage 7D — Transition Lab Plans (1080×1920, 30 fps, 3.0s / f000–f089)
+Demo 1: 3D Camera Fly-Through (L07_09_3DCameraFlyThrough)
+Rig & Camera: CTRL_Cam_Fly 3D Null par Main_Camera (50mm, depthOfField = true, halka aperture = 45px, blurLevel = 65%, focusDistance active scene ko track karega).
+Z-Depth Layout (Zero Camera Clipping, Zero Black Gaps):
+Shared Deep Background (z = +3800): Full-bleed dark #140C08 solid scaled to cover camera end-state, plus Scene B warm #26140C backdrop (z = +3600) jo hamesha camera ke aage rahega.
+Scene A (z = -900 to +100):
+A_FG_Pillars (z = -900, Amber #E8A328 left/right x = 120, 960 — center tunnel se bahar, camera beech se guzrayga).
+A_Title (z = -200, "01 / DEPTH"): f032–f040 par smoothly left/right (±440px) part ho kar center portal khol dega taake camera se na takraye.
+A_Portal_Frame (z = +100, hollow Amber frame 1400×2200 outer / 780×1100 open center): camera is hollow portal ke beech se guzar kar Scene B mein pahunchega.
+Scene B (z = +1600 to +2400): B_FG_Rings (z = +1600, off-axis accents) aur B_Title (z = +2400, "02 / ARRIVAL").
+Camera Fly Curve (f030–f060): z = -1600 → z = +100 at f045 (peak speed, portal pass) → z = +1000 at f060 (ease-out settle).
+
+5 Key Frames (3D Camera Fly-Through):
+
+f000 — Scene A Hold: Camera z = -1600; A_FG_Pillars (z = -900) soft DOF blur mein, A_Title (z = -200) crisp focus mein, A_Portal_Frame peeche.
+f036 — Acceleration & Portal Clear: Camera ease-in se aage barh raha hai, FG pillars frame edges se guzar rahe hain, A_Title left/right part ho kar center tunnel khol raha hai.
+f045 — Peak Speed Portal Pass: Camera maximum speed par hollow A_Portal_Frame (z = +100) ke beech se guzar raha hai; saamne Scene B (z = +2400) poori screen bhar raha hai (zero black gap, zero clipping).
+f052 — Scene B Approach: Camera ease-out kar raha hai, B_FG_Rings (z = +1600) soft DOF ke saath side se nikal rahe hain, B_Title focus mein aa raha hai.
+f060–f089 — Settle & Hold: Camera z = +1000 par settle, B_Title razor sharp, gentle drift f089 tak.
+Demo 2: Seamless Rotate Zoom (L07_10_SeamlessRotateZoom)
+Mechanic (f036–f054, 0.60s, cut at f045):
+Scene A (f036–f045, 9f): Clockwise Rotation 0° → +90° + Zoom-In 100% → 240% (t^2.2 ease-in).
+Scene B (f045–f054, 9f): Same clockwise direction (-90° → 0°) + Zoom-In (42% → 100%, 1 - (1-t)^2.2 ease-out) — dono taraf speed curve aur direction exact match!
+Edge Fill (ADBE Tile): Dono Scene_A aur Scene_B par Motion Tile (Output Width/Height = 220%, Mirror Edges = true) taake rotation aur 42% scale par bhi koi black corner na aaye.
+Radial Blur: Adjustment Layer ADBE Radial Blur (f038–f052, peak 28 at f045).
+
+5 Key Frames (Seamless Rotate Zoom):
+
+f035 — Pre-Spin Hold: Scene A (#140C08, "01 / SPIN") crisp at 100% scale, 0°.
+f041 — Ease-In Spin & Zoom: Scene A clockwise +28° aur 138% zoom, Motion Tile mirrored edges se corners 100% bhare hue.
+f045 — Peak Speed Cut: Maximum angular/zoom velocity par A → B cut, peak Radial Blur (28), zero black gap.
+f049 — Ease-Out Settle: Scene B (#E8A328, "02 / LANDED") clockwise -28° → 0° aur 72% → 100% decelerate ho raha hai, Motion Tile se edges full.
+f055–f089 — Clean Hold: Scene B settled at 100%, 0°, zero blur, crisp through f089.
+
+Dono plans approve karein to Stage 7D (L07_09_3DCameraFlyThrough aur L07_10_SeamlessRotateZoom) build aur render karoon.
