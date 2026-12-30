@@ -1,0 +1,26 @@
+Stage 7C — Liquid Wipe Plan (1080×1920, 30 fps, 3.0s)
+Technical Architecture
+Scenes:
+Scene A (f000–f045): Dark Espresso (#140C08) + Cream/Amber typography ("01 / ESPRESSO" / "DARK ROAST").
+Scene B (f045–f089): Warm Cream (#F7EFE5) + Dark #140C08 typography ("02 / POUR" / "CREAMY LATTE").
+Duration & Velocity Curve (0.80s = 24 frames, f033–f057):
+Ease-In (f033–f045): Neeche se dheere shuru, tez hota hua f045 par peak speed (jab screen 100% covered ho — wahin Scene A → Scene B cut).
+Ease-Out (f045–f057): Peak speed se upar nikal kar soft decelerate.
+2 Depth Layers (3 frames offset):
+colourBack (Light Amber #D98A36): f030–f054 (3 frames aage lead karti hai).
+colourFront (Deep Coffee #3D1E0F): f033–f057 (aage gehra coffee layer).
+Organic Wave Edge (Zero side gaps, zero straight line, zero pixelated edge):
+Oversized Width (1320px wide × 2400px tall): Left/right 120px extra bleed taake Turbulent Displace kabhi side edge andar na kheenche.
+Curved Bezier Wave Top & Bottom: Multi-peak smooth wave (±55px amplitude) + subtle ADBE Turbulent Displace (Amount = 28, Size = 110, Complexity = 2).
+Droplets (5 droplets): 18–34px teardrop shape layers wave crest ke aas-paas staggered motion mein (f031–f056).
+Reusable Function: MotionLib.addLiquidWipe(colourFront, colourBack, start, duration) (with optional comp / opts).
+5 Key Frames (f000–f089)
+f032 — Wave Entry: Light Amber (#D98A36) lead wave + Deep Coffee (#3D1E0F) front wave neeche se enter kar rahi hain (2–3 droplets visible), Scene A (#140C08) abhi clear readable hai.
+f039 — Mid-Rise (Dual Depth): Amber layer 3 frames aage, Deep Coffee peeche — curved wave + halka Turbulent Displace + 5 droplets mid-screen (y ≈ 920) cross kar rahe hain, zero side gap.
+f045 — Full Screen Cover & Peak Speed (Cut Frame): Deep Coffee (#3D1E0F) 100% screen cover karta hai maximum speed par; Scene A → Scene B (#F7EFE5) cleanly switch hota hai.
+f051 — Exit Reveal: Trailing wave upar (y ≈ 880) nikal rahi hai aur neeche se Scene B (#F7EFE5 Cream) crisp reveal ho raha hai.
+f058 — Clean Settle: Liquid aur droplets poori tarah upar se nikal chuke hain; Scene B (#F7EFE5) f089 tak cleanly hold karta hai.
+
+Plan approve karein to Liquid Wipe (L07_08_LiquidWipe) build, render aur QC karke lib_motion.jsx mein addLiquidWipe save kar doon.
+
+L06_BeanStreet_v2.aep (620,963 bytes) verified hai. Upar diye gaye Stage 7C Liquid Wipe plan aur 5 key frames approve karein to build aur render shuru karoon.
