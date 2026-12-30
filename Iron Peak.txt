@@ -1,0 +1,21 @@
+Iron Peak (Final Test 1) ke 4 still frames (1. Hook, 2. Facilities, 3. Offer, 4. CTA) After Effects mein render ho rahe hain. Complete hote hi unhein inspect karke concept, transition plan table aur 4 stills share karta hoon.
+
+1. Concept — "Iron Peak" (15.0s | 450 frames @ 30 fps | 1080×1920)
+Look & Palette: Industrial Forge Dark (#0F1115 → #07080A), Electric Volt Orange (#FF5A1F), Steel White (#F4F6F8), aur Slate (#9AA3B2).
+Fonts: Montserrat-ExtraBold (headlines/CTA) aur Montserrat-Bold (subheads), Reels safe zone ke andar.
+Native Shape-Layer Assets: Geometric Twin-Peak Mark + Barbell/Bumper Plates + Staggered Facility Cards (STRENGTH, CARDIO, RECOVERY). Brief ke mutabiq sirf "IRON PEAK", "FIRST WEEK FREE", facilities aur "JOIN NOW" — koi extra price, promise ya daawa nahi.
+Scene Timing:
+Scene 1 — Hook (f000–f095): Peak Mark + IRON PEAK + Barbell drop + FIRST WEEK FREE masked rise (f018 tak readable, hold mein halka push).
+Scene 2 — Facilities (f110–f225): FACILITIES + 3 staggered cards (STRENGTH, CARDIO, RECOVERY, 4f stagger).
+Scene 3 — Offer (f240–f350): Hero Barbell + -5° tilted bars (FIRST WEEK orange, FREE white) + IRON PEAK.
+Scene 4 — CTA (f366–f449): Peak Mark + IRON PEAK + FIRST WEEK FREE + JOIN NOW pill (end frame f449 tak screen par rahega).
+2. Transition Plan Table (16-transitions.md & lib_motion.jsx)
+Scene Boundary	Frames	Transition	Wajah (1 Line)
+1. Hook → Facilities	f095–f111 (0.53s, cut f103)	Whip Pan (MotionLib.addWhipPanTransition)	Hook ke baad high-energy lateral whip pan (Motion Tile + directional blur) bina momentum tode 3 facility cards par le jata hai.
+2. Facilities → Offer	f225–f243 (0.60s, peak f237)	Push (MotionLib.addPushTransition)	Facility list ke baad Offer ko physical push + slight overshoot ke saath laane se attention seedha main offer par shift hoti hai.
+3. Offer → CTA	f350–f368 (0.60s, cut f359)	Zoom Through (MotionLib.addZoomThroughTransition)	Offer ke center barbell se energetic zoom-through (100→180% -> 60→100% + Radial Blur) final CTA ko punchy landing deta hai.
+Total Transition Types: 3 (Whip Pan, Push, Zoom Through), 0 cross-fades, aur koi do scenes ke titles ek frame mein saath nahi aayenge.
+3. 4 Still Frames Preview
+L08_IronPeak_4Stills.png (1. HOOK, 2. FACILITIES, 3. OFFER, 4. CTA)
+
+Concept, transition plan table aur 4 stills approve karein to 15 sec Iron Peak reel build, pre-render/post-render QC aur render karoon.
