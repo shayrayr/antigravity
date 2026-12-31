@@ -1,0 +1,13 @@
+1. Text Portal (24f: f033–f057)
+Plan: Scene A (#140C08, "READY TO / GO") ke O ke exact center par CTRL_Portal ka anchor point hoga. MATTE_O_Hole (TrackMatteType.ALPHA) ke zariye Scene B (#F5EFE6, "LET'S / ROLL" + Amber shapes) shuru (f000) se O ke andar dikhega. f033–f057 par exponential scale (s0 * Math.pow(s1 / s0, eio(t)), 100% → ~1800%) se zoom hoga taake speed aakhir mein achanak na barhe, aur f057 par Scene B 100% full-screen ho (koi edge ya cross-fade nahi).
+3 Key Frames: Start (f033) | Mid (f045) | End (f057)
+2. Slice Flip (20f per slice, 2f stagger: f030–f058)
+Plan: 5 vertical slices (216px each, 218px matte width +1px overlap taake koi seam ya khali line na aaye), 3D Y rotation (0° → 180° ease-in-out), 2f stagger (f030, f032, f034, f036, f038). Front par Scene A (#140C08, "SLICE A"), exact 90° par Scene B (#E8A328, "SLICE B") swap, f058 par sab slices settled.
+3 Key Frames: Start (f030) | Mid (f044) | End (f058)
+3. Object Pass (18f: f036–f054, cut f045)
+Plan: Oversized -10° Amber monolith (1600×2400px, motionBlur = true) left se right camera ke saamne se f036–f054 (ease-in-out, peak speed f045) par guzrega. f045 cut frame par poora screen 100% dhaka hoga aur peechay Scene A (#140C08, "PASS A") → Scene B (#F5EFE6, "PASS B") reveal hoga.
+3 Key Frames: Start (f036) | Cut (f045) | End (f054)
+3×3 Key Frames Preview
+L09_Stage8_Plans_9Stills.png
+
+Teeno plans aur stills approve karein to ek ek karke build, render aur saare transition frames ke contact sheet QC ke saath lib_motion.jsx mein save karoon.
