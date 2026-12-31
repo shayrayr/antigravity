@@ -1,0 +1,75 @@
+lib_motion.jsx aur 15-lessons-learned.md update ho gaye hain. Ab Batch 2 ke dono demos build aur preview-render ho rahe hain — complete hote hi 5-5 stills extract aur check karke aapko dikhata hun.
+
+Demo A (CREATE → REACT) ke 5 stills check ho gaye hain — bilkul crisp aur zero overlap hain. Demo B (Shape to Word) render ho raha hai, complete hote hi uske 5 stills check karke dono ke plan + stills ek saath deta hun.
+
+Demo B ke .aep file status check kar raha hun.
+
+Demo B mein ADBE Vector Rect Size property reference order fix karke dobara build aur render kar raha hun — complete hote hi 5 stills extract aur check karta hun.
+
+Batch 1 ke dono functions addAnticipationLaunch aur addSoftSpringWords lib_motion.jsx mein save ho gaye hain, aur 15-lessons-learned.md mein dono naye rules (anticipation sirf screen par mojood cheez par, aur self-plotted curves ko "AE Graph" na kehna) add ho gaye hain.
+
+Batch 2 Plan (1080×1920, 30 fps, 4.0s, CTRL_Push null 100→104%, AfterFX.exe -s, zero cross-fade, zero overlap)
+Demo A — Shared Letter Morph ("CREATE" → "REACT")
+
+  
+Structure: Har letter apni alag editable TextLayer (LTR_C, LTR_R, LTR_E, LTR_A, LTR_T, LTR_E_Extra, Montserrat-ExtraBold, 148px), sourceRectAtTime() se optical spacing calculated.
+
+  
+Timing:
+  
+  
+
+  
+f004–f028: "CREATE" letters 2f stagger ke saath masked rise (Alpha Track Matte).
+
+  
+f032–f042: Extra "E" apne tight matte (MATTE_Extra_E) se neeche exit ho jata hai.
+
+  
+f036–f056: Shared morph (ease-in-out) — R, E, A, T apni nayi "REACT" positions par horizontally slide karte hain, jabke "C" upar -155px arc se guzar kar slot 3 par land hota hai (kisi frame mein harf overlap nahi karte).
+
+  
+f056–f098: "REACT" hold, phir f098–f118 staggered masked exit.
+
+  
+
+  
+Demo B — Shape to Word ("BUILD" → line → "SHIFT")
+
+  
+Structure: Single GEO_Amber_Box shape layer + matching Alpha Track Matte (MATTE_WORD_*) so dark text (#140C08, 136px) sirf khule hue amber box (#E8A328) ke andar hi dikhe.
+
+  
+Timing:
+  
+  
+
+  
+f003–f012: Amber line 0 → 640×12px.
+
+  
+f012–f022: Line phail kar box (640×195px) bane; f018–f028 "BUILD" masked rise kare.
+
+  
+f050–f058: "BUILD" exit kare; f056–f066 box wapas line (580×12px) bane.
+
+  
+f066–f076: Line phir khul kar box (620×195px) bane; f072–f082 "SHIFT" masked rise kare.
+
+  
+f098–f106: "SHIFT" exit; f104–f117 box wapas line aur phir 0px par khatam.
+
+  
+
+  
+5 Stills (Visually Inspected)
+
+  
+Demo A (f012, f028, f046, f070, f104): Batch2_A_Stills.png
+
+  
+Demo B (f012, f036, f066, f086, f112): Batch2_B_Stills.png
+
+  
+
+Aap ki approval ke baad dono ke final .mp4 renders aur reusable functions lib_motion.jsx mein save kar dunga.
