@@ -1,0 +1,45 @@
+1. Kaun se Phases Mukammal Hain aur Kaun se Adhoore?
+Advanced_Typography_Easing (Phase 5): Adhoora (Incomplete) hai — sirf 5 exercises bani/render huin, 6 folders bilkul khali hain:
+Mukammal (Build + Render + Contact Sheets + Self-Eval README.md):
+EX01_Char_Choreography — EX01_Char_Choreography.jsx, .aep, EX01_preview.mp4 (5,086,178 B), contact_sheet_active.jpg, contact_sheet_full.jpg, README.md (90/100).
+EX02_Word_Dynamic_Choreography — EX02_Word_Dynamic_Choreography.jsx, .aep, EX02_preview.mp4 (4,890,309 B), contact_sheet_active.jpg, contact_sheet_full.jpg, README.md (92/100).
+EX07_Graph_Editor_Studies — EX07_Graph_Editor_Studies.jsx, .aep, EX07_preview.mp4 (4,567,773 B), contact_sheet_active.jpg, contact_sheet_full.jpg, README.md (90/100).
+Build + Render Mukammal, Documentation Adhoori (README.md missing):
+EX03_Staggered_Multi_Property — EX03_Staggered_Multi_Property.jsx, .aep, EX03_preview.mp4 (8,060,164 B), dono contact_sheet_*.jpg, aur build_done.txt (SAVED_AEP), lekin README.md nahi hai.
+EX04_Tracking_Spacing_Animation — EX04_Tracking_Spacing_Animation.jsx, .aep, EX04_preview.mp4 (8,046,443 B), dono contact_sheet_*.jpg, aur build_done.txt (SAVED_AEP), lekin README.md nahi hai.
+Bilkul Adhoore (Khali Folders — 0 files):
+EX05_Typography_Morphing
+EX06_Anticipation_Overshoot_FollowThrough
+EX08_Bounce_Spring_Motion
+EX09_Editorial_Sharp_Impacts
+EX10_Commercial_Typography
+Final_Benchmark
+User Approval Status: Kisi bhi exercise (EX01–EX04, EX07) ki user approval file se saabit nahi hoti — unknown.
+Baqi Phases (Phases 1–4 / Tier 1–3): ACADEMY_CURRICULUM.md mein A01, A02, A03 [COMPLETED] aur A04–A25 *Planned* likhe hain; unka actual file/render status is folder se saabit nahi hota (unknown).
+2. Phase 5 mein Kya Plan Tha aur Us mein se Kya Bana?
+
+PHASE5_AUDIT_AND_ARCHITECTURE.md aur EASING_REFERENCE.md ke mutabiq:
+
+Plan kya tha:
+Baseline Fixes: Expression Selectors + Per-Character 3D (enablePerCharacter3D), naye easing presets (Value-Graph Overshoot, Damped Spring / Elastic, Sharp Impact, Asymmetric Editorial Glide), aur 12–15 fps consecutive active contact sheets (0.0s–2.2s).
+Priority Batch: EX01 (Char Choreography), EX02 (Word Dynamic Choreography), EX07 (Graph Editor Studies — 6 curves).
+Remaining: EX03–EX06, EX08–EX10 (EX05, 06, 08, 09, 10 ki detailed spec document mein nahi likhi, sirf folder names hain — exact spec unknown).
+Final Benchmark: "MAKE EVERY MOMENT MATTER" ke 3 styles (Energetic Kinetic, Luxury Commercial, Experimental Editorial).
+Us mein se kya bana:
+lib_motion.jsx mein easing presets (whip_in, editorial_glide, snappy_in, smooth_io, accel_out, sharp_impact), setOvershootSequence, getSpringExpression, aur addExpressionTextAnimator add hue, aur EASING_REFERENCE.md likha gaya.
+EX01, EX02, EX07 poore build + render + contact sheet + README.md ke saath bane. (Note: EX01 mein enablePerCharacter3D / 3D X-rotation plan ke mutabiq use nahi hua — sirf 2D ADBE Text Rotation + Position 3D + Scale 3D use hua hai.)
+EX03 aur EX04 build + render + contact sheets ke saath bane (bina README.md ke).
+EX05, EX06, EX08, EX09, EX10, aur Final_Benchmark bilkul nahi bane.
+3. Nayi Training (lib_motion.jsx, 15-lessons-learned.md) se Kya Takrata ya Duplicate Hai?
+Takrao (Conflicts with 15-lessons-learned.md & SKILL.md)
+Comp Format (1920×1080 @ 60fps vs 1080×1920 @ 30fps): EX01–EX04 aur EX07 sab landscape 1920×1080, 60 fps, 4.5s hain, jabke nayi L01+ training ka approved vertical standard 1080×1920, 30 fps, 4.0s hai.
+Text Easing Standard (addSmoothTextAnimator vs Range Selector / Spring): 15-lessons-learned.md kehta hai ke har text animation mein MotionLib.addSmoothTextAnimator (Quint ease-out + Cubic ease-in) use karo. EX01–EX04 mein kahin bhi addSmoothTextAnimator use nahi hua — un mein Square Range Selectors, editorial_glide, whip_in, aur Math.exp spring expressions use hue hain.
+Characters Reveal (Opacity + Tracking + Rotation vs Pure Masked Rise): 15-lessons-learned.md (L01 Round 2 & Update 04) kehta hai ke character reveal mask ke andar se pure Position rise se ho aur ADBE Text Opacity animator na lagao. EX01 mein ADBE Text Opacity: 0, Tracking: 55, aur Rotation: 18° use hua hai; EX04 mein ADBE Text Opacity: 0 + Tracking: 38 use hua hai.
+Words Scale (Text Animator Scale vs Separate Word Layers): 15-lessons-learned.md (Update 04) kehta hai ke har word ki alag TextLayer bana kar layer ko scale karo, letters ko nahi. EX03 mein ek hi text layer par ANIM_Word_Launch (ADBE Text Scale 3D: [72, 132, 100]) lagaya gaya hai.
+Tracking Exit (EX04): 15-lessons-learned.md (Level 2 Style C) mein rule hai ke tracking animation hamesha halki rakho aur exit par tracking na phailao. EX04 mein exit par Tracking = -45 contraction lagaya gaya hai.
+Hold Push Method (FX_Breathing_Push Adjustment Layer ADBE Geometry2 vs CTRL_Push Null): EX01–EX04 mein Adjustment Layer par ADBE Geometry2 (98% -> 103.5%) lagaya gaya hai, jabke nayi training mein parented CTRL_Push null (100% -> 103%/104%) use hota hai.
+AE CLI Flag (-noui -r vs -s): PHASE5_AUDIT_AND_ARCHITECTURE.md mein AfterFX.exe -noui -r likha hai, jo SKILL.md ke current rule (AfterFX.exe -s, never -noui -r) se takrata hai.
+Duplicate / Overlap
+lib_motion.jsx Shared Core: EX01–EX04 aur EX07 sab lib_motion.jsx ke core helpers (setupComp, addDepthBackground, addText, addTrimLine, easeKey, applyPresetCurve, setOvershootSequence, getSpringExpression, addExpressionTextAnimator) directly use karte hain.
+Local addRangeAnimator (EX03, EX04): Dono scripts mein apna local addRangeAnimator function likha hai jo lib_motion.jsx ke text animator helpers ke parallel ek alag Range Selector wrapper banata hai.
+Topic Overlap: EX01 (Char Choreography) ↔ animateCharsMaskedRise4s; EX02 (Word Choreography) ↔ animateWordLayerScale4s / animateWordsSnapAccent; EX04 (Tracking) ↔ Level 2 Style C tracking rule; EX07 (Graph Editor Studies) ↔ Level 1 Graph Editor verification.
