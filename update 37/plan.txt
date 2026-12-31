@@ -1,0 +1,21 @@
+Plan
+Demo A — Batch1_A_Anticipation_Overshoot (1080×1920, 30 fps, 4.0s)
+Rig: CTRL_Push null (100% → 104% across 0..4s) par sab layers parented.
+Hero ("SHIFT FOCUS", 132px Montserrat-ExtraBold, MATTE_Hero Alpha Track Matte):
+f004–f008 (4f): Anticipation — +10px halka ulta move neeche (+175 → +185px) + 97% scale compress.
+f008–f022 (14f): Masked rise launch + ek hi overshoot (104% scale, -8px Y) at f022.
+f022–f030 (8f): Smooth settle 100% par (f030–f100 hold).
+Follow-Through (3f baad):
+GEO_Underline_Follow (Trim Paths amber bar): f011–f025 center-outward draw, f025–f033 104% → 100% settle.
+SUB_Follow ("PRECISION TIMING & FOLLOW-THROUGH"): f014–f027 masked rise (MATTE_Sub), f033 par settle.
+Exit: f096–f114 ulta masked exit (f119 se pehlay complete).
+Demo B — Batch1_B_Soft_Spring_Words (1080×1920, 30 fps, 4.0s)
+Rig: CTRL_Push null (100% → 104% across 0..4s), 3 alag TextLayers ("MOVE", "WITH", "WEIGHT", 136px, anchor point har word ke visual center par, har ek apni MATTE_* Alpha Track Matte ke andar).
+Soft Spring Timing (5f stagger: f006, f011, f016):
+Har word 11f mein masked rise karta hai zyada se zyada 1 halke bounce (-8px Y, 103% scale) ke saath, aur 20f par (f026, f031, f036) poori tarah settle ho jata hai — aage zero oscillation ya jitter.
+Exit: f094–f114 staggered downward masked exit (f119 se pehlay complete).
+5 Stills (Visual Inspection Verified)
+Demo A (f008, f016, f022, f055, f106): Batch1_A_Stills.png
+Demo B (f012, f020, f036, f065, f108): Batch1_B_Stills.png
+
+Aap ki approval ke baad dono ke final .mp4 renders, Position/Scale Graph Editor screenshots, aur reusable functions lib_motion.jsx mein save kar dunga.
