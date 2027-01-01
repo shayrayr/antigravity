@@ -1,0 +1,106 @@
+S2 (f84–164) ka trace_to_ae.py build chal raha hai — har scene apne alag folder (trace/S2, S4a, S4b, S4c) mein build, render aur check hoga. Agar koi step fail hua to wahin ruk kar poora output dikhaunga.
+
+S2 AE 2025 mein build ho raha hai (simulated PASS: avg 1.18, max 3.61), aur parallel mein S4a trace PASS ho gaya (avg 2.49, max 3.15). S4b aur S4c trace ho rahe hain — complete hote hi sequential render/check report karta hoon.
+
+S2 aerender.exe se render ho raha hai. Note: S4c (f270–284) simulated error check FAIL hua hai (avg 3.85, max 4.59, threshold avg < 3) — S2 render & check complete karke wahin ruk jaunga aur saara exact output dikhaunga.
+
+S2_Traced.mp4 encode ho rahi hai aur trace_to_ae.py check chal raha hai — complete hote hi S2_Traced_check.png inspect karke aur S4c ke simulated FAIL output ke saath report deta hoon.
+
+Rule ke mutabiq S4c (f270–284) par simulated error FAIL hone ki wajah se ruk gaya hoon. Script (trace_to_ae.py) ya kisi JSX mein koi tabdeeli nahi ki gayi.
+
+1. S2 (f84–164) — FULL PASS
+
+  
+Folder (GitHub-ready): trace/S2
+
+  
+Build output:
+  
+text
+D:\Specialist\AE_Specialist\Projects\NewYear2027\trace\S2\S2_traced_build.jsx  12.5 MB  background=light
+simulated error avg 1.18 max 3.61 (frame 163)  PASS if avg<3 and max<8
+WARNING: large script. Split the range into smaller parts.
+
+  
+
+  
+AE Verify (S2_traced_wrapper_log.txt): S2_TRACED, 1280×720 @ 30fps, 81 frames, motionBlur=false, 81 shape layers + 1 BG, saved S2_traced.aep. (Audio WAV muxed in S2_Traced.mp4 with exact 2.80s / frame 84 offset.)
+
+  
+Full check output:
+  
+text
+error avg 1.20 max 3.63  worst frames [163, 162, 161, 160]
+offset test {-1: 14.45, 0: 1.2, 1: 15.28}
+sheet: D:\Specialist\AE_Specialist\Projects\NewYear2027\trace\S2\S2_Traced_check.png  (reference | render | difference x3)
+PASS
+
+  
+
+  
+Visual Check: S2_Traced_check.png — "how much", "room" with concentric "o" tunnels, aur T2 zoom/echo rings crisp aur zero-offset align hain (difference ×3 practically black).
+
+  
+Files: S2_Traced.mp4, S2_traced.aep, S2_Traced_check.png.
+
+  
+2. S4a (f210–239) — Simulated PASS (AE build paused on S4c fail)
+
+  
+Folder: trace/S4a
+
+  
+Full build output:
+  
+text
+D:\Specialist\AE_Specialist\Projects\NewYear2027\trace\S4a\S4a_traced_build.jsx  12.3 MB  background=light
+simulated error avg 2.49 max 3.15 (frame 234)  PASS if avg<3 and max<8
+WARNING: large script. Split the range into smaller parts.
+
+  
+
+  
+3. S4b (f240–269) — Simulated PASS (AE build paused on S4c fail)
+
+  
+Folder: trace/S4b
+
+  
+Full build output:
+  
+text
+D:\Specialist\AE_Specialist\Projects\NewYear2027\trace\S4b\S4b_traced_build.jsx  15.0 MB  background=light
+simulated error avg 2.41 max 2.88 (frame 269)  PASS if avg<3 and max<8
+WARNING: large script. Split the range into smaller parts.
+
+  
+
+  
+4. S4c (f270–284) — STOPPED: Simulated FAIL
+
+  
+Folder: trace/S4c
+
+  
+Full build output:
+  
+text
+D:\Specialist\AE_Specialist\Projects\NewYear2027\trace\S4c\S4c_traced_build.jsx  17.9 MB  background=light
+simulated error avg 3.85 max 4.59 (frame 275)  PASS if avg<3 and max<8
+WARNING: large script. Split the range into smaller parts.
+
+  
+
+  
+Reason: avg 3.85 exceeds threshold avg < 3 (S4c mein 3-column pullback + white→black background invert hai, is liye single background=light pass dense aur mixed ho raha hai).
+
+  
+
+Aapka faisla chahiye:
+
+
+  
+Kya S4a aur S4b ka AE build → render → check complete kar doon?
+
+  
+S4c (f270–284) ko 2 parts mein split karoon (light half vs inverted dark half with --bg dark), ya aap apni nayi range denge?
