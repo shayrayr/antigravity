@@ -1,0 +1,35 @@
+Pre-build audit complete (01_PROMPT.md Step 3) — 02_SHOTLIST.md aur saari d_01.png–d_10.png contact sheets + f30.png inspect kar li hain. Abhi kuch build nahi kiya gaya hai.
+
+1. Fonts Report (AE 25.6x101)
+Requested / Reference	Status	Installed Matches
+Exact variable grotesque (Roboto Flex / Mona Sans)	Not found	—
+Helvetica Neue LT Std (closest grotesque match to f30.png)	Found (Full suite — 57 weights/widths)	Extended: 23 Ultra Light Ex, 33 Thin Ex, 43 Light Ex, 53 Ex, 63 Medium Ex, 73 Bold Ex, 83 Heavy Ex, 93 Black Ex
+Normal: 25–95 (incl. 75 Bold Outline)
+Condensed: 27–107 Extra Black Cond
+Other grotesque fallbacks	Found	Inter (9 weights), Montserrat (19 weights), Archivo Narrow (8 weights)
+
+Note: Static Helvetica Neue LT Std instances se happy / year. (33 Thin Ex / 43 Light Ex) aur new (93 Black Ex / 85 Heavy) ka exact silhouette match hota hai. Variable font axes animate karne ke bajaye weight morph (f36–60) ko static instances + stroke/scale/skew transition se build kiya jayega (close substitute).
+
+2. Plugins & Effects Capability Matrix
+Scene / Effect Needed	Plugin / Effect Found	Match Status
+S1 / S2 / S8 / T5: Unfold, squash, wavy perspective warp	ADBE MESH WARP, CC Bend It, ADBE Wave Warp, ADBE Corner Pin	Can match
+S1 (f36–60): Weight & width morph (light → heavy)	Static Helvetica Neue LT Std instances + stroke expansion + Scale/skew	Close substitute (true variable-font axis morph requires variable font file)
+T1 (f75–83): Bulged lens-shaped white wipe	Shape layer animated Bezier path / ADBE Bulge + ADBE Optics Compensation	Can match
+S2: Animated concentric ring tunnel inside "o" counters	Shape-layer ellipses + looping offset matted into native "o" glyphs	Can match
+T2 (f151–164): Fast zoom/rotation into "o" tunnel + echo trail	ADBE Echo, ADBE Radial Blur / CC Radial Blur, ADBE Motion Blur	Can match
+S3 (f165–209): Stacked outline extrusion (~20 faded copies + wave)	tc Echospace (or duplicated stroke-only Text layers + position/opacity offset + ADBE Wave Warp)	Can match
+S4 / S5: Barrel & rolling vertical cylinder of text	CC Cylinder, BCC3Cylinder (or 3D layers on cylinder rig)	Can match
+S6 (f495–575): Text sphere + orbiting sparkle dotted trail	CC Sphere, BCC3Sphere + Shape star + dashed stroke + Trim Paths	Can match
+S7 (f573–602): Gradient strike-through burst + bulged wall	ADBE 4ColorGradient / ADBE Ramp + ADBE Bulge + ADBE Optics Compensation + ADBE Turbulent Displace	Can match
+S9 (f708–759): Gradient outline extrusion (~15 copies) + wave	Duplicated stroke-only gradient Text layers + ADBE Wave Warp / CC Bend It	Can match
+T6 / S10: Sparkle swoop, disco-ball rounded-square globe	CC Sphere on rounded-square grid precomp + Shape sparkles + PEDG2 / PEDG (Deep Glow)	Can match
+S10: Exact audio/music beat sync & official SVG/AI logo	Assets folder mein sg-og.png aur symmetry_group_logo.jpeg mojood hain (music file nahi mili)	Close substitute (raster logo mil gaya; official SVG/AI aur music optional)
+3. Assets Found in Projects/NewYear2027/
+reference.mp4 (guide layer only — not used as final footage)
+assets/sg-og.png, assets/symmetry_group_logo.jpeg
+frames/d_01.png – d_10.png (inspected all 10) + keyframe PNGs (f30.png inspected)
+
+Confirmation chahiye:
+
+Kya Helvetica Neue LT Std (Extended + Normal + Condensed) ke saath proceed karein, ya aap koi exact variable font file denge?
+OK dein to main Scene 1 (f0–f83) ke full 30 fps transition frames extract karke fresh 1280×720, 30 fps, 900f .aep mein Scene 1 build → render → side-by-side (REF | RENDER) complete karoon.
