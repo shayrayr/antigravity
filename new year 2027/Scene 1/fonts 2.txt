@@ -1,0 +1,19 @@
+Deliverables
+Editable AE Project: NewYear2027_V2.aep (1280×720, 30 fps, 900f / 30.00s)
+Scene 1 Render (with final WAV audio): S1_Render_V2.mp4 (84 frames, 2.80s, 48 kHz stereo, no _DRAFT label)
+Side-by-Side (REF | RENDER): S1_SideBySide_V2.mp4
+f30 Overlay & Difference: f30_overlay_s1_v2.png
+Every-3rd-Frame Visual QC Sheet (f0–f81): s1_v2_qc_sheet.png
+Architecture & Setup
+Font-Swappable Precomps (01_TYPE_PRECOMPS): TYPE_S1_happy, TYPE_S1_new, TYPE_S1_year — animation (S1_Main) se bilkul alag. Har precomp mein original SRC_SHP_* text layer hidden rakhi hai (future font swap ke liye) aur Create Shapes from Text shapes individually f30 box par fit kiye gaye hain.
+Edited Vector Paths: happy aur year. ke y paths ko curved tail se seedhi diagonal leg + flat bottom cut mein edit kiya gaya hai.
+Weight Morph (f36–f46): Stroke expansion + smooth crossfade into real Helvetica Neue LT Std 93 Black Extended shapes (SHP_happy_Heavy, SHP_year_Heavy).
+Audio & Markers: assets/reference_audio.wav frame 0 se bina trim/offset ke attached hai; 25 beat onset markers NewYear2027_Master par lage hain (f7, f15, f30, f42, f52, f60, f75...).
+Guide & Rules: reference.mp4 sirf hidden guide layer (GUIDE_Reference_MP4, Guide Layers: All Off in render); Deep Glow use nahi hua; Motion Blur 180° ON; no linear easing on entrances/exits.
+Honest Remaining Differences (Not Claimed as Exact Match)
+f30 IoU = 55.7% (V1 60.5% tha; V2 mein CTRL_S1_Global scale push 103% tak f35 par shuru ho kar f30 par thora wider aa gaya).
+Glyph widths: Helvetica Neue LT Std close substitute hai — happy/year. ke a/p/e slightly narrower/lighter hain, aur y ki edited diagonal leg reference se thori steeper hai.
+f42 crossfade timing: f42 par heavy crossfade REF (f44–f46) se ~2 frames jaldi thicker dikh raha hai.
+f72–f81 T1 pinch & wipe: Overall rhythm aur curved lens wipe close hain, magar f72 par happy aur year. ka inner gap aur tilt REF se halka alag hai.
+
+OK dein to main Scene 2 (f84–f164 — "how much / room / do we really have for new?" + concentric "o" tunnels + T2 zoom/echo wipe) ke full 30 fps frames extract karke build karoon (ya agar Scene 1 mein f30 hold scale 100% aur f42 morph delay fix chahiye to pehlay woh kar deta hoon).
