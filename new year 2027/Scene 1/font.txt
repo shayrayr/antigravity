@@ -1,0 +1,29 @@
+Font comparison script (compare_fonts.py) chal rahi hai — AE se render kiye gaye 6 grotesque font tests (Helvetica Neue LT Std 43/93, 33/93, Gotham, Inter, Gilroy, Proxima Nova) ka exact Difference overlay, IoU ranking, aur a, y, e, p, w close-up sheet ban raha hai. Result aate hi dikhata hoon.
+
+Fixed RGBA-to-black compositing + 3-band line splitting in compare_fonts.py and re-running — updated ranking aur Difference/close-up PNGs aate hi check karke dikhata hoon.
+
+Font test complete — saare tests After Effects 25.6 mein render kar ke f30.png ke saath Difference mode + glyph close-ups par verify kiye gaye hain. Koi bhi installed font exact match nahi hai.
+
+Saved Comparison Files
+Top 3 Grotesque Overlay + Difference: top3_comparison_sheet.png
+Glyph Close-Up (a, p, y, e, w): glyph_closeup_ayepw.png
+Difference Overlay (Helvetica Neue 33 Thin Ex / 93 Black Ex): diff_HelvNeue_33ThEx_93BlkEx.png
+Difference Overlay (Helvetica Neue 43 Light Ex / 93 Black Ex): diff_HelvNeue_43LtEx_93BlkEx.png
+Top 3 Grotesque Matches (bbox-fitted IoU vs f30.png)
+Rank	Font Family	Overall IoU	happy	new	year.	Honest Visual Notes
+1	Proxima Nova (Thin / Black)	62.6%	31.1%	85.1%	29.4%	Raw IoU high hai, magar e terminal angled hai (ref mein horizontal flat hai) aur y mein curved tail hai — anatomy match weak hai.
+2	Helvetica Neue LT Std (33 Thin Ex / 93 Black Ex)	62.0%	23.0%	80.4%	51.0%	Best structural substitute (a, p, e flat terminal, w peaks, aur wide grotesque proportions sab se close hain; happy IoU thora kam is liye aaya kyunke new ki top edge y=252 band ke qareeb thi). y mein halka curved foot hai vs ref ka seedha flat-cut y.
+3	Gotham (Light / Black)	58.6%	30.4%	79.2%	34.3%	y seedha diagonal hai (ref jaisa), magar a/p/e bowls geometric circular hain rather than wide flat-sided grotesque.
+
+(Baqi tested fonts: Inter 58.3%, Helvetica Neue LT Std 43 LtEx / 93 BlkEx 55.4%, Gilroy 54.7%.)
+
+Quick Visual Takeaways (a, y, e, p, w)
+a & p: Reference wide, flat-sided grotesque hai — Helvetica Neue LT Std Extended sab se qareeb hai.
+y: Reference bilkul seedhi diagonal leg (flat bottom cut) hai; Helvetica Neue aur Proxima Nova mein halki curve hai, Gotham straight hai.
+e & w (new): Helvetica Neue LT Std 93 Black Ex ka horizontal flat e terminal aur wide w reference ke sab se qareeb hai.
+Confirmed Decisions (Saved for Build)
+assets/reference_audio.wav confirmed present (frame 0 se bina trim/offset, final audio — no _DRAFT label, beats par comp markers).
+assets/ logo clean alpha ke saath end card par reference position/size par match hoga.
+Deep Glow use nahi hoga.
+
+Approval chahiye: Kya main Scene 1 (f0–f83) ke liye Helvetica Neue LT Std (43 Light Ex / 33 Thin Ex + 93 Black Ex + fitted horizontal scale/stroke morph) use karoon, ya aap exact font file supply karenge? Approve hote hi full 30 fps T1 frames extract karke fresh project mein Scene 1 build → MP4 + REF | RENDER side-by-side export kar dunga.
